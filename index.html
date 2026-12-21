@@ -324,7 +324,7 @@ a{color:var(--blue);font-weight:700;text-decoration:none;display:inline-block;ma
 
 <body>
 
-<audio id="music" src="duu.mp3.mp3" preload="auto" loop></audio>
+<audio id="music" src="duu.mp3.mp3.mp3" preload="auto" loop></audio>
 
 <div id="gate">
 
@@ -452,15 +452,15 @@ a{color:var(--blue);font-weight:700;text-decoration:none;display:inline-block;ma
 
       <div class="ph"><img src="https://i.postimg.cc/TY5HgbYk/IMG-0821.jpg" alt="Бяцхан дурсамж 3" loading="eager"></div>
 
-      <div class="ph"><img src="https://i.postimg.cc/h4V6JxyF/IMG-0816.jpg" alt="Бяцхан дурсамж 4" loading="eager"></div>
+      <div class="ph"><img src="https://i.postimg.cc/Y0kH4xYs/IMG-0816.jpg" alt="Бяцхан дурсамж 4" loading="eager"></div>
 
-      <div class="ph"><img src="https://i.postimg.cc/xjLhkHxn/IMG-0817.jpg" alt="Бяцхан дурсамж 5" loading="eager"></div>
+      <div class="ph"><img src="https://i.postimg.cc/vB5yHKxd/IMG-0817.jpg" alt="Бяцхан дурсамж 5" loading="eager"></div>
 
-      <div class="ph"><img src="https://i.postimg.cc/jqymWNgK/IMG-0818.jpg" alt="Бяцхан дурсамж 6" loading="eager"></div>
+      <div class="ph"><img src="https://i.postimg.cc/Jnj84FDY/IMG-0818.jpg" alt="Бяцхан дурсамж 6" loading="eager"></div>
 
-      <div class="ph"><img src="https://i.postimg.cc/8PD3L59S/IMG-0819.jpg" alt="Бяцхан дурсамж 7" loading="eager"></div>
+      <div class="ph"><img src="https://i.postimg.cc/rsckd9xb/IMG-0819.jpg" alt="Бяцхан дурсамж 7" loading="eager"></div>
 
-      <div class="ph"><img src="https://i.postimg.cc/VL1TX6pm/IMG-0820.jpg" alt="Бяцхан дурсамж 8" loading="eager"></div>
+      <div class="ph"><img src="https://i.postimg.cc/Rh9B3TwB/IMG-0820.jpg" alt="Бяцхан дурсамж 8" loading="eager"></div>
 
     </div>
 
@@ -530,6 +530,8 @@ var AUDIO_START = 10;
 
 var audioInitialized = false;
 
+var audioLoading = false;
+
 function play() {
 
   if (audioInitialized) {
@@ -548,23 +550,37 @@ function play() {
 
     a.play().catch(function(){});
 
-  } else {
-
-    a.load();
-
-    a.addEventListener('loadedmetadata', function onMeta() {
-
-      a.removeEventListener('loadedmetadata', onMeta);
-
-      a.currentTime = Math.min(AUDIO_START, a.duration || AUDIO_START);
-
-      audioInitialized = true;
-
-      a.play().catch(function(){});
-
-    });
+    return;
 
   }
+
+  if (audioLoading) return;
+
+  audioLoading = true;
+
+  a.addEventListener('loadedmetadata', function onMeta() {
+
+    a.removeEventListener('loadedmetadata', onMeta);
+
+    audioLoading = false;
+
+    a.currentTime = Math.min(AUDIO_START, a.duration || AUDIO_START);
+
+    audioInitialized = true;
+
+    a.play().catch(function(){});
+
+  });
+
+  a.addEventListener('error', function onError() {
+
+    audioLoading = false;
+
+    a.removeEventListener('error', onError);
+
+  }, {once:true});
+
+  a.load();
 
 }
 
@@ -632,7 +648,7 @@ tick();
 
 setInterval(tick, 1000);
 
-// PHOTO GALLERY AND LIGHTBOX
+// PHOTO GALLERY
 
 document.querySelectorAll('.ph img').forEach(function(img) {
 
