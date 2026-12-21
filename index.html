@@ -153,9 +153,10 @@ main>.cd{flex-direction:row;flex-wrap:wrap;align-content:center;justify-content:
 
 /* 8 зургийн цомог */
 .photos{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
-.ph{aspect-ratio:4/3;border-radius:12px;background:var(--sky);overflow:hidden;border:2px solid #fff;box-shadow:0 4px 10px rgba(28,43,69,.12);cursor:pointer}
-.ph img{width:100%;height:100%;object-fit:cover;transition:transform .35s}
+.ph{aspect-ratio:4/3;border-radius:12px;background:var(--sky);overflow:hidden;border:2px solid #fff;box-shadow:0 4px 10px rgba(28,43,69,.12);cursor:pointer;position:relative}
+.ph img{width:100%;height:100%;object-fit:cover;transition:transform .35s;display:block}
 .ph:hover img{transform:scale(1.06)}
+.ph.err::after{content:"Зураг ачаалагдсангүй";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:11px;color:#23446e;background:#dceefb;padding:6px}
 
 /* Зураг томруулж харах */
 #lightbox{position:fixed;inset:0;z-index:20;background:rgba(15,25,45,.88);display:none;align-items:center;justify-content:center;padding:16px}
@@ -170,7 +171,7 @@ a{color:var(--blue);font-weight:700;text-decoration:none;display:inline-block;ma
 </style>
 </head>
 <body>
-<audio id="music" src="duu.mp3.mp3.mp3" loop></audio>
+<audio id="music" src="duu.mp3.mp3" preload="metadata" loop></audio>
 
 <div id="gate">
   <span class="toy fly" style="top:6%"><i>✈️</i></span>
@@ -237,14 +238,14 @@ a{color:var(--blue);font-weight:700;text-decoration:none;display:inline-block;ma
   <section class="card">
     <h2 class="gold-title">БЯЦХАН ДУРСАМЖ</h2>
     <div class="photos">
-      <div class="ph"><img src="https://i.postimg.cc/59RRXg1y/IMG-0814.jpg" alt="Бяцхан дурсамж 1" loading="lazy"></div>
-      <div class="ph"><img src="https://i.postimg.cc/TY5HgbYd/IMG-0815.jpg" alt="Бяцхан дурсамж 2" loading="lazy"></div>
-      <div class="ph"><img src="https://i.postimg.cc/qM6ZyKMB/IMG-0816.jpg" alt="Бяцхан дурсамж 3" loading="lazy"></div>
-      <div class="ph"><img src="https://i.postimg.cc/GhTSGDh9/IMG-0817.jpg" alt="Бяцхан дурсамж 4" loading="lazy"></div>
-      <div class="ph"><img src="https://i.postimg.cc/28LXhW8b/IMG-0818.jpg" alt="Бяцхан дурсамж 5" loading="lazy"></div>
-      <div class="ph"><img src="https://i.postimg.cc/m216C92M/IMG-0819.jpg" alt="Бяцхан дурсамж 6" loading="lazy"></div>
-      <div class="ph"><img src="https://i.postimg.cc/vHxSfnHL/IMG-0820.jpg" alt="Бяцхан дурсамж 7" loading="lazy"></div>
-      <div class="ph"><img src="https://i.postimg.cc/TY5HgbYk/IMG-0821.jpg" alt="Бяцхан дурсамж 8" loading="lazy"></div>
+      <div class="ph"><img src="https://i.postimg.cc/59RRXg1y/IMG-0814.jpg" alt="Бяцхан дурсамж 1" referrerpolicy="no-referrer"></div>
+      <div class="ph"><img src="https://i.postimg.cc/TY5HgbYd/IMG-0815.jpg" alt="Бяцхан дурсамж 2" referrerpolicy="no-referrer"></div>
+      <div class="ph"><img src="https://i.postimg.cc/qM6ZyKMB/IMG-0816.jpg" alt="Бяцхан дурсамж 3" referrerpolicy="no-referrer"></div>
+      <div class="ph"><img src="https://i.postimg.cc/GhTSGDh9/IMG-0817.jpg" alt="Бяцхан дурсамж 4" referrerpolicy="no-referrer"></div>
+      <div class="ph"><img src="https://i.postimg.cc/28LXhW8b/IMG-0818.jpg" alt="Бяцхан дурсамж 5" referrerpolicy="no-referrer"></div>
+      <div class="ph"><img src="https://i.postimg.cc/m216C92M/IMG-0819.jpg" alt="Бяцхан дурсамж 6" referrerpolicy="no-referrer"></div>
+      <div class="ph"><img src="https://i.postimg.cc/vHxSfnHL/IMG-0820.jpg" alt="Бяцхан дурсамж 7" referrerpolicy="no-referrer"></div>
+      <div class="ph"><img src="https://i.postimg.cc/TY5HgbYk/IMG-0821.jpg" alt="Бяцхан дурсамж 8" referrerpolicy="no-referrer"></div>
     </div>
   </section>
 
@@ -267,8 +268,23 @@ a{color:var(--blue);font-weight:700;text-decoration:none;display:inline-block;ma
 <div id="lightbox" onclick="this.classList.remove('show')"><img id="lb-img" src="" alt="Томруулсан зураг"></div>
 
 <script>
-var $=function(i){return document.getElementById(i)},a=$('music');
-function play(){a.play().catch(function(){})}
+var $=function(i){return document.getElementById(i)},a=$('music'),AUDIO_START=10;
+function seekToStart(){
+  try{
+    if(a.seekable&&a.seekable.length>0){
+      a.currentTime=Math.min(AUDIO_START,a.seekable.end(a.seekable.length-1));
+    }else{
+      a.currentTime=AUDIO_START;
+    }
+  }catch(_){}
+}
+a.addEventListener('loadedmetadata',seekToStart,{once:true});
+function play(){
+  if(a.paused&&a.currentTime<AUDIO_START)seekToStart();
+  a.play().then(function(){
+    if(a.currentTime<AUDIO_START)seekToStart();
+  }).catch(function(){});
+}
 $('gate').onclick=function(){
   for(var i=0;i<60;i++){var e=document.createElement('span');e.className='fx';e.textContent=['⭐','🎈','✨','🎉','💙'][i%5];
   e.style.setProperty('--x',(Math.random()-.5)*110+'vw');e.style.setProperty('--y',(Math.random()-.5)*110+'vh');
@@ -287,7 +303,19 @@ function tick(){
 tick();setInterval(tick,1000);
 
 document.querySelectorAll('.ph img').forEach(function(img){
-  img.onclick=function(){$('lb-img').src=this.src;$('lightbox').classList.add('show')};
+  img.addEventListener('error',function(){
+    if(!this.dataset.retried){
+      this.dataset.retried='1';
+      var sep=this.src.indexOf('?')>-1?'&':'?';
+      this.src=this.src+sep+'r='+Date.now();
+    }else{
+      this.parentElement.classList.add('err');
+    }
+  });
+  img.onclick=function(){
+    if(this.parentElement.classList.contains('err'))return;
+    $('lb-img').src=this.src;$('lightbox').classList.add('show');
+  };
 });
 
 $('rsvp').onsubmit=function(e){
