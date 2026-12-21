@@ -1,857 +1,426 @@
 <!DOCTYPE html>
-
 <html lang="mn">
-
 <head>
-<meta property="og:image" content="https://i.postimg.cc/ZqvrD82D/IMG-0822.jpg">
-
-<meta property="og:image:secure_url" content="https://i.postimg.cc/ZqvrD82D/IMG-0822.jpg">
-
-<meta name="twitter:card" content="summary_large_image">
 <meta charset="UTF-8">
-
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-
 <meta property="og:type" content="website">
-
 <meta property="og:title" content="Т.Төртийн 1 насны төрсөн өдрийн урилга 🎂">
-
 <meta property="og:description" content="Та бүхнийг гэр бүлийн хамт хүрэлцэн ирэхийг урьж байна.">
-
 <meta property="og:image" content="https://i.postimg.cc/ZqvrD82D/IMG-0822.jpg">
-
+<meta property="og:image:secure_url" content="https://i.postimg.cc/ZqvrD82D/IMG-0822.jpg">
+<meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
-
 <meta property="og:image:height" content="630">
-
 <meta name="twitter:card" content="summary_large_image">
-
+<meta name="twitter:title" content="Т.Төртийн 1 насны төрсөн өдрийн урилга 🎂">
+<meta name="twitter:description" content="Та бүхнийг гэр бүлийн хамт хүрэлцэн ирэхийг урьж байна.">
 <meta name="twitter:image" content="https://i.postimg.cc/ZqvrD82D/IMG-0822.jpg">
-
 <title>Т.Төртийн 1 насны төрсөн өдрийн урилга</title>
-
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,700;1,700&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Noto+Serif:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
-
 <style>
-
 :root{--bg:#f4f9fd;--ink:#1c2b45;--blue:#2a6db5;--sky:#cfe6f8;--gold:#c59b4b}
-
 *{margin:0;padding:0;box-sizing:border-box}
-
 html{scroll-snap-type:y mandatory;scroll-behavior:smooth}
-
 body{background:transparent;color:var(--ink);font:13.5px/1.7 'Noto Serif',serif;text-align:center;overflow-x:hidden}
-
 body::before{content:"";position:fixed;inset:0;z-index:-2;background:linear-gradient(135deg,#f4f9fd,#bfdcf5,#e8f3fc,#9fc6ec,#fff6dc);background-size:400% 400%;animation:sky 12s ease-in-out infinite alternate}
-
 @keyframes sky{to{background-position:100% 100%}}
-
 #bg{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
-
 .gold-title{
-
 font-family:'Noto Serif','DejaVu Serif','Liberation Serif',serif;
-
 font-weight:700;text-transform:uppercase;letter-spacing:1.6px;
-
 background:linear-gradient(110deg,#9c7224 18%,#d4af37 42%,#f7e7a6 50%,#c59b4b 58%,#8d651c 82%);
-
 background-size:240% auto;-webkit-background-clip:text;background-clip:text;color:transparent;
-
 filter:drop-shadow(0 1px 3px rgba(140,98,24,.18));
-
 animation:goldShimmer 4.5s linear infinite,titleFloat 3.6s ease-in-out infinite
-
 }
-
 @keyframes goldShimmer{to{background-position:240% center}}
-
 @keyframes titleFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.5px)}}
-
 .boy-name{
-
 font-family:'Noto Serif','DejaVu Serif','Liberation Serif',serif;
-
-font-style:italic;font-weight:700;font-size:36px;line-height:1.25;
-
+font-style:italic;font-weight:700;font-synthesis-weight:none;font-size:36px;line-height:1.25;
 letter-spacing:.4px;margin:6px 0;
-
 background:linear-gradient(110deg,#255d9e 20%,#3c7ec7 45%,#7db7f2 50%,#3473b8 55%,#1f4f87 80%);
-
 background-size:240% auto;-webkit-background-clip:text;background-clip:text;color:transparent;
-
 filter:drop-shadow(0 2px 5px rgba(37,93,158,.16));
-
 animation:goldShimmer 4.8s linear infinite,namePulse 3.2s ease-in-out infinite
-
 }
-
 .family-name{font-size:25px;margin:4px 0 0}
-
 @keyframes namePulse{0%,100%{transform:scale(1)}50%{transform:scale(1.025)}}
-
 #gate{
-
 position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;
-
 align-items:center;justify-content:center;gap:24px;
-
 background:radial-gradient(circle,#fff,#f0dcb0 40%,#8fb7e0);
-
 perspective:1200px;overflow:hidden;cursor:pointer;
-
 transition:opacity .8s 2.2s,visibility .8s 2.2s
-
 }
-
 #gate::before{content:"";position:absolute;inset:-50%;background:repeating-conic-gradient(rgba(255,255,255,.7) 0 8deg,transparent 8deg 22deg);animation:turn 25s linear infinite}
-
 @keyframes turn{to{rotate:360deg}}
-
 #gate.open{opacity:0;transform:none;visibility:hidden}
-
 .door{
-
 position:absolute;top:0;bottom:0;width:50%;
-
 background:repeating-linear-gradient(90deg,rgba(255,255,255,.12) 0 3px,transparent 3px 34px),linear-gradient(160deg,#9cc8f0,#3f76b5);
-
 border:8px solid #f4f9fd;box-shadow:0 0 30px rgba(28,43,69,.35);
-
 transition:transform 1.8s cubic-bezier(.4,.1,.2,1)
-
 }
-
 .door::before{content:"";position:absolute;inset:8% 14%;border:2px solid var(--gold);border-radius:100px 100px 8px 8px;box-shadow:0 0 18px #f0dcb0,inset 0 0 18px #f0dcb0;animation:glow 2s ease-in-out infinite}
-
 @keyframes glow{50%{box-shadow:0 0 38px #ffe9a8,inset 0 0 34px #ffe9a8}}
-
 .door i{position:absolute;top:50%;width:14px;height:70px;border-radius:9px;background:linear-gradient(#f3dca3,#966d23)}
-
 .door.l{left:0;transform-origin:left}
-
 .door.r{right:0;transform-origin:right}
-
 .l i{right:10px}.r i{left:10px}
-
 #gate.open .door{transition-delay:.9s}
-
 #gate.open .l{transform:rotateY(-105deg)}
-
 #gate.open .r{transform:rotateY(105deg)}
-
 #gate .ttl{
-
 position:relative;z-index:2;font-family:'Noto Serif',serif;font-weight:700;
-
 font-size:42px;letter-spacing:3.5px;text-transform:uppercase;
-
 background:linear-gradient(110deg,#fff9e6 20%,#f5d77f 46%,#ffffff 50%,#e3b448 54%,#fff3cf 80%);
-
 background-size:240% auto;-webkit-background-clip:text;background-clip:text;color:transparent;
-
 filter:drop-shadow(0 3px 8px rgba(15,32,62,.65));
-
 animation:goldShimmer 3.8s linear infinite,titleFloat 3s ease-in-out infinite;
-
 transition:opacity .4s
-
 }
-
 .tip{
-
 position:relative;z-index:2;display:inline-flex;align-items:center;gap:8px;
-
 padding:10px 22px;border-radius:99px;font-family:'Noto Serif',serif;
-
 font-weight:700;font-size:12.5px;letter-spacing:.6px;text-transform:uppercase;
-
 color:#23446e;background:rgba(255,255,255,.92);
-
 border:1.5px solid rgba(197,155,75,.55);box-shadow:0 6px 18px rgba(28,43,69,.16);
-
 animation:tipBreath 2.6s ease-in-out infinite;transition:opacity .4s
-
 }
-
 @keyframes tipBreath{0%,100%{transform:translateY(0) scale(1);opacity:.94}50%{transform:translateY(-3px) scale(1.02);opacity:1}}
-
 #gate.open .ttl,#gate.open .tip{opacity:0}
-
 #seal{position:relative;z-index:2;width:200px;height:110px;border:0;border-radius:0;background:none;box-shadow:none;cursor:pointer;animation:jig .35s ease-in-out infinite alternate;filter:drop-shadow(0 8px 8px rgba(28,43,69,.45))}
-
 .wh{transform-box:fill-box;transform-origin:center;animation:turn 1.5s linear infinite}
-
 #gate.open #seal{opacity:1;animation:go 1.2s ease-in forwards}
-
 #gate.open .wh{animation-duration:.25s}
-
 @keyframes go{20%{transform:translateX(-30px) rotate(-4deg)}to{transform:translateX(120vw)}}
-
 .toy{position:absolute;z-index:3;font-size:40px;white-space:nowrap;pointer-events:none;filter:drop-shadow(0 5px 4px rgba(28,43,69,.4))}
-
 .toy i{display:block;font-style:normal}
-
 .fly{left:0;animation:fly 8s linear infinite}
-
 @keyframes fly{from{transform:translate(-30vw,30px)}50%{transform:translate(50vw,-10px)}to{transform:translate(130vw,30px)}}
-
 .fly i{animation:bob 1s ease-in-out infinite}
-
 .car{left:0;animation:drive 7s linear infinite}
-
 @keyframes drive{from{transform:translateX(110vw)}to{transform:translateX(-160px)}}
-
 .car i{animation:jig .3s ease-in-out infinite alternate}
-
 @keyframes jig{to{translate:0 -4px}}
-
 .hop i{animation:hop 1.6s ease-in-out infinite;animation-delay:inherit}
-
 @keyframes hop{50%{transform:translateY(-22px) rotate(15deg) scale(1.15)}}
-
 #gate.open .toy{opacity:0;transition:opacity .5s}
-
 .bal{position:fixed;bottom:-90px;width:40px;height:52px;border-radius:50%;opacity:.6;pointer-events:none;animation:up 12s linear infinite}
-
 @keyframes up{to{transform:translateY(-115vh) rotate(12deg)}}
-
 main{max-width:460px;margin:auto;padding:0 18px;display:flex;flex-direction:column;gap:0}
-
 main>*{
-
 min-height:calc(100vh - 32px);min-height:calc(100svh - 32px);
-
 margin:16px 0;padding:22px 18px;border-radius:20px;
-
 display:flex;flex-direction:column;justify-content:center;
-
 scroll-snap-align:center;border:3px solid #fff;
-
 box-shadow:0 0 0 2px var(--gold),0 12px 30px rgba(28,43,69,.18);
-
 background-image:radial-gradient(circle,#fff 4px,transparent 5px),radial-gradient(circle,rgba(197,155,75,.3) 3px,transparent 4px),var(--g);
-
 background-size:60px 60px,90px 90px,200% 200%;animation:dots 10s linear infinite
-
 }
-
 main>:nth-child(1){--g:linear-gradient(160deg,#fff,#cfe8ff,#fff4d6);position:relative;align-items:center}
-
 main>:nth-child(2){--g:linear-gradient(160deg,#fff7df,#ffe3c2,#d9efff)}
-
 main>:nth-child(3){--g:linear-gradient(160deg,#eafaff,#d5f3e8,#fff)}
-
 main>:nth-child(4){--g:linear-gradient(160deg,#f1ecff,#d6e4ff,#fff);padding:18px 14px}
-
 main>:nth-child(5){--g:linear-gradient(160deg,#fff,#d9f1ff,#e9ffe9)}
-
 main>:nth-child(6){--g:linear-gradient(160deg,#fff4d6,#cfe8ff,#fff)}
-
 @keyframes dots{0%{background-position:0 0,0 0,0 0}50%{background-position:60px 120px,-90px 90px,100% 100%}100%{background-position:120px 240px,-180px 180px,0 0}}
-
 h2{font-size:24px;margin-bottom:14px;line-height:1.3}
-
 .down{position:absolute;right:14px;bottom:12px;font-size:11px;font-weight:700;color:#1f5b9c;animation:bob 1.4s ease-in-out infinite}
-
 .info{gap:14px}
-
 .big{border-radius:20px;padding:14px 10px;border:2px solid var(--gold);background:linear-gradient(110deg,#e3f1fc 30%,#fff 50%,#e3f1fc 70%);background-size:250% 100%;animation:shine 3s linear infinite,bob 3s ease-in-out infinite}
-
 .b2{animation-delay:0s,-1s}.b3{animation-delay:0s,-2s}
-
 .big em{display:block;font-size:32px;font-style:normal;animation:wig 1.4s ease-in-out infinite}
-
 .big strong{display:block;font:700 50px/1.1 'Cormorant Garamond',serif;color:#1f5b9c}
-
 .b1 strong{font-size:88px;animation:beat 1.4s ease-in-out infinite}
-
 .b3 strong{font-size:34px;margin:4px 0}
-
 .big small{display:block;font-size:16px;font-weight:700}
-
 @keyframes shine{to{background-position:-250% 0}}
-
 @keyframes bob{50%{translate:0 -8px}}
-
 @keyframes wig{25%{rotate:-14deg}75%{rotate:14deg}}
-
 @keyframes beat{50%{scale:1.1}}
-
 main>.cd{flex-direction:row;flex-wrap:wrap;align-content:center;justify-content:center;gap:8px;color:#1f5b9c}
-
 .cd h2{width:100%;margin-bottom:14px}
-
 .cd div{min-width:72px;padding:14px 4px;border-radius:16px;background:#dcedfb;border:1.5px solid #b5d6f5;font-size:12px;font-weight:700;animation:bob 2.4s ease-in-out infinite}
-
 .cd div:nth-of-type(2){animation-delay:-.6s}.cd div:nth-of-type(3){animation-delay:-1.2s}.cd div:nth-of-type(4){animation-delay:-1.8s}
-
 .cd b{display:block;font:700 38px 'Cormorant Garamond',serif;color:#1f5b9c}
-
 .photos{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
-
 .ph{aspect-ratio:4/3;border-radius:12px;background:var(--sky);overflow:hidden;border:2px solid #fff;box-shadow:0 4px 10px rgba(28,43,69,.12);cursor:pointer;position:relative}
-
 .ph img{width:100%;height:100%;object-fit:cover;transition:transform .35s;display:block}
-
 .ph:hover img{transform:scale(1.06)}
-
 .ph.err::after{content:"Зураг ачаалагдсангүй";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:11px;color:#23446e;background:#dceefb;padding:6px}
-
 #lightbox{position:fixed;inset:0;z-index:20;background:rgba(15,25,45,.88);display:none;align-items:center;justify-content:center;padding:16px}
-
 #lightbox.show{display:flex}
-
 #lightbox img{max-width:95vw;max-height:86vh;border-radius:16px;border:3px solid #fff;box-shadow:0 10px 30px rgba(0,0,0,.5)}
-
 input,select,button.btn{width:100%;padding:12px;margin-top:10px;border-radius:10px;border:1px solid #b9d3ea;font:13px 'Noto Serif',serif;color:var(--ink);background:var(--bg)}
-
 button.btn{background:linear-gradient(135deg,#3b7fc4,#1f5b9c);color:#fff;font-weight:700;border:0;border-radius:99px;cursor:pointer;box-shadow:0 4px 12px rgba(31,91,156,.3)}
-
 a{color:var(--blue);font-weight:700;text-decoration:none;display:inline-block;margin-top:6px;padding:6px 14px;border-radius:99px;background:#fff;border:1px solid var(--gold)}
-
 .fx{position:fixed;z-index:9;pointer-events:none;font-size:24px;left:50%;top:50%;animation:pop 2.2s ease-out forwards}
-
 @keyframes pop{to{transform:translate(var(--x),var(--y)) rotate(540deg);opacity:0}}
-
 .flow{opacity:0;transform:translateX(-60px);filter:blur(6px);transition:opacity 1s,transform 1s cubic-bezier(.2,.8,.2,1),filter 1s;transition-delay:var(--w)}
-
 .flow:nth-child(even){transform:translateX(60px)}
-
 .on .flow{opacity:1;transform:none;filter:none}
-
 </style>
-
 </head>
-
 <body>
-
-<audio id="music" src="duu.mp3.mp3.mp3" preload="auto" loop></audio>
+<audio id="music" src="duu.mp3.mp3" preload="auto" loop></audio>
 
 <div id="gate">
-
   <span class="toy fly" style="top:6%"><i>✈️</i></span>
-
   <span class="toy fly" style="top:17%;animation-delay:-4s;animation-duration:11s"><i>🚁</i></span>
-
   <span class="toy fly" style="top:28%;animation-delay:-7s;animation-duration:6s"><i>🚀</i></span>
-
   <span class="toy car" style="bottom:3%"><i>🚗</i></span>
-
   <span class="toy car" style="bottom:3%;animation-delay:-2.5s"><i>🚓</i></span>
-
   <span class="toy car" style="bottom:3%;animation-delay:-5s"><i>🚒</i></span>
-
   <span class="toy car" style="bottom:10%;animation-duration:12s"><i>🚂🚃🚃</i></span>
-
   <span class="toy hop" style="left:4%;top:40%"><i>🧸</i></span>
-
   <span class="toy hop" style="right:5%;top:38%;animation-delay:-.5s"><i>🪀</i></span>
-
   <span class="toy hop" style="left:6%;top:66%;animation-delay:-1s"><i>🦖</i></span>
-
   <span class="toy hop" style="right:6%;top:68%;animation-delay:-1.5s"><i>⚽</i></span>
-
   <span class="toy hop" style="left:44%;bottom:19%;animation-delay:-.8s"><i>🎁</i></span>
 
   <div class="door l"><i></i></div>
-
   <div class="door r"><i></i></div>
 
   <div class="ttl">УРИЛГА</div>
-
   <button id="seal" type="button" aria-label="Урилга нээх">
-
     <svg width="190" height="100" viewBox="0 0 190 100">
-
       <path d="M12 72V55q2-9 18-11l24-24q5-5 14-5h46q9 0 16 7l21 22q27 3 29 16v12q0 5-6 5H18q-6 0-6-5z" fill="#e5484d" stroke="#fff" stroke-width="4"/>
-
       <path d="M62 25h28v20H42zM98 25h17q5 0 9 4l15 16H98z" fill="#cfe9ff"/>
-
       <circle cx="174" cy="60" r="6" fill="#ffe27a"/>
-
       <g class="wh"><circle cx="50" cy="76" r="18" fill="#1c2b45"/><path d="M50 64v24M38 76h24" stroke="#f0dcb0" stroke-width="5"/></g>
-
       <g class="wh"><circle cx="142" cy="76" r="18" fill="#1c2b45"/><path d="M142 64v24M130 76h24" stroke="#f0dcb0" stroke-width="5"/></g>
-
     </svg>
-
   </button>
-
   <b class="tip">🚗 Машин дээр дарж нээнэ үү</b>
-
 </div>
 
 <span class="bal" style="left:5%;background:#7fb2e5"></span>
-
 <span class="bal" style="right:6%;background:#a9d4f5;animation-delay:-4s"></span>
-
 <span class="bal" style="left:80%;background:#e8c46f;animation-delay:-8s"></span>
 
 <main>
-
   <header class="card">
-
     <div style="font-size:48px">👑</div>
-
     <h2 class="gold-title" style="font-size:32px;margin-bottom:8px">УРИЛГА</h2>
-
     <p>Эрхэм хүндэт таныг бидний хайрт хүү</p>
-
     <div class="boy-name">Т.Төрт-ийн</div>
-
     <p>“1 насны төрсөн өдрийн баярт” гэр бүлийн хамт хүрэлцэн ирэхийг урьж байна.</p>
-
     <button class="btn" id="mbtn" type="button">🎶 Хөгжим тоглуулах / зогсоох</button>
-
     <p class="down">Доош гүйлгэнэ үү ⬇</p>
-
   </header>
 
   <section class="card info">
-
     <h2 class="gold-title" style="margin-bottom:2px">ХЭЗЭЭ &amp; ХААНА</h2>
-
     <div class="big b1"><em>📅</em><small>2026 оны 12-р сарын</small><strong>26</strong></div>
-
     <div class="big b2"><em>⏰</em><strong>13:00</strong><small>цагт</small></div>
-
     <div class="big b3">
-
       <em>📍</em><strong>Koko kids house</strong>
-
       <a href="https://maps.app.goo.gl/H8isSi3XLAyfxpwPA?g_st=ic" target="_blank" rel="noopener">Google Map дээр харах</a>
-
     </div>
-
   </section>
 
   <section class="card cd">
-
     <h2 class="gold-title">⏳ БАЯР ЭХЛЭХЭД ҮЛДЛЭЭ</h2>
-
     <div><b id="d">0</b>өдөр</div>
-
     <div><b id="h">0</b>цаг</div>
-
     <div><b id="m">0</b>минут</div>
-
     <div><b id="s">0</b>секунд</div>
-
   </section>
 
-  <!-- ШИНЭ 8 ЗУРАГ -->
-
   <section class="card">
-
     <h2 class="gold-title">БЯЦХАН ДУРСАМЖ</h2>
-
     <div class="photos">
-
       <div class="ph"><img src="https://i.postimg.cc/59RRXg1y/IMG-0814.jpg" alt="Бяцхан дурсамж 1" loading="eager"></div>
-
       <div class="ph"><img src="https://i.postimg.cc/TY5HgbYd/IMG-0815.jpg" alt="Бяцхан дурсамж 2" loading="eager"></div>
-
       <div class="ph"><img src="https://i.postimg.cc/TY5HgbYk/IMG-0821.jpg" alt="Бяцхан дурсамж 3" loading="eager"></div>
-
       <div class="ph"><img src="https://i.postimg.cc/Y0kH4xYs/IMG-0816.jpg" alt="Бяцхан дурсамж 4" loading="eager"></div>
-
       <div class="ph"><img src="https://i.postimg.cc/vB5yHKxd/IMG-0817.jpg" alt="Бяцхан дурсамж 5" loading="eager"></div>
-
       <div class="ph"><img src="https://i.postimg.cc/Jnj84FDY/IMG-0818.jpg" alt="Бяцхан дурсамж 6" loading="eager"></div>
-
       <div class="ph"><img src="https://i.postimg.cc/rsckd9xb/IMG-0819.jpg" alt="Бяцхан дурсамж 7" loading="eager"></div>
-
       <div class="ph"><img src="https://i.postimg.cc/Rh9B3TwB/IMG-0820.jpg" alt="Бяцхан дурсамж 8" loading="eager"></div>
-
     </div>
-
   </section>
 
   <form class="card" id="rsvp">
-
     <h2 class="gold-title">ХАРИУ ИЛГЭЭХ</h2>
-
     <input name="name" placeholder="Таны нэр" required>
-
     <select name="attendance">
-
       <option>Оролцоно 🎂</option>
-
       <option>Боломжгүй байна</option>
-
     </select>
-
     <select name="guests">
-
       <option value="1">1 хүн</option>
-
       <option value="2">2 хүн</option>
-
       <option value="3">3 хүн</option>
-
       <option value="4+">4+ хүн</option>
-
     </select>
-
     <input name="wish" placeholder="Сайхан ерөөл үлдээнэ үү...">
-
     <button class="btn" type="submit">Хариу илгээх</button>
-
     <p id="done" role="status"></p>
-
   </form>
 
   <div class="card">
-
     <h2 class="gold-title" style="font-size:20px;margin-bottom:8px">ХҮНДЭТГЭСЭН</h2>
-
     <div class="boy-name family-name">Т.Тэнгисийн гэр бүл</div>
-
   </div>
-
 </main>
 
 <div id="lightbox" onclick="this.classList.remove('show')">
-
   <img id="lb-img" src="" alt="Томруулсан зураг">
-
 </div>
 
 <script>
-
-var $ = function(i) {
-
-  return document.getElementById(i);
-
-};
-
+var $ = function(i) { return document.getElementById(i); };
 var a = $('music');
-
 var AUDIO_START = 10;
-
 var audioInitialized = false;
-
 var audioLoading = false;
 
 function play() {
-
   if (audioInitialized) {
-
     a.play().catch(function(){});
-
     return;
-
   }
-
   if (a.readyState >= 1) {
-
     a.currentTime = Math.min(AUDIO_START, a.duration || AUDIO_START);
-
     audioInitialized = true;
-
     a.play().catch(function(){});
-
     return;
-
   }
-
   if (audioLoading) return;
-
   audioLoading = true;
-
   a.addEventListener('loadedmetadata', function onMeta() {
-
     a.removeEventListener('loadedmetadata', onMeta);
-
     audioLoading = false;
-
     a.currentTime = Math.min(AUDIO_START, a.duration || AUDIO_START);
-
     audioInitialized = true;
-
     a.play().catch(function(){});
-
   });
-
   a.addEventListener('error', function onError() {
-
     audioLoading = false;
-
     a.removeEventListener('error', onError);
-
   }, {once:true});
-
   a.load();
-
 }
 
 $('gate').onclick = function() {
-
   for (var i = 0; i < 60; i++) {
-
     var e = document.createElement('span');
-
     e.className = 'fx';
-
     e.textContent = ['⭐','🎈','✨','🎉','💙'][i % 5];
-
     e.style.setProperty('--x', (Math.random() - .5) * 110 + 'vw');
-
     e.style.setProperty('--y', (Math.random() - .5) * 110 + 'vh');
-
     document.body.appendChild(e);
-
     setTimeout(function(n) { n.remove(); }, 2300, e);
-
   }
-
   this.onclick = null;
-
   $('gate').classList.add('open');
-
   play();
-
 };
 
 $('mbtn').onclick = function() {
-
-  if (a.paused) {
-
-    play();
-
-  } else {
-
-    a.pause();
-
-  }
-
+  if (a.paused) { play(); } else { a.pause(); }
 };
-
-// COUNTDOWN
 
 var end = new Date('2026-12-26T13:00:00+08:00').getTime();
-
 function tick() {
-
   var t = Math.max(0, end - Date.now()) / 1000;
-
   $('d').textContent = Math.floor(t / 86400);
-
   $('h').textContent = Math.floor(t / 3600) % 24;
-
   $('m').textContent = Math.floor(t / 60) % 60;
-
   $('s').textContent = Math.floor(t) % 60;
-
 }
-
 tick();
-
 setInterval(tick, 1000);
 
-// PHOTO GALLERY
-
 document.querySelectorAll('.ph img').forEach(function(img) {
-
   img.addEventListener('error', function() {
-
     if (!this.dataset.retried) {
-
       this.dataset.retried = '1';
-
       var original = this.src.split('?')[0];
-
       this.src = original + '?r=' + Date.now();
-
     } else {
-
       this.parentElement.classList.add('err');
-
     }
-
   });
-
   img.onclick = function() {
-
     if (this.parentElement.classList.contains('err')) return;
-
     $('lb-img').src = this.src;
-
     $('lightbox').classList.add('show');
-
   };
-
 });
 
-// RSVP FORM
-
 $('rsvp').onsubmit = function(e) {
-
   e.preventDefault();
-
   var f = this;
-
   var b = f.querySelector('button');
-
   var d = $('done');
-
   b.disabled = true;
-
   d.textContent = 'Илгээж байна...';
-
   fetch('https://formspree.io/f/xrpkyogy', {
-
     method: 'POST',
-
     headers: {Accept: 'application/json'},
-
     body: new FormData(f)
-
   })
-
   .then(function(r) {
-
     if (!r.ok) throw new Error('Send failed');
-
     d.textContent = 'Баярлалаа! Таны хариу бүртгэгдлээ. 🎉';
-
     f.reset();
-
   })
-
   .catch(function() {
-
     d.textContent = 'Илгээж чадсангүй. Дахин оролдоно уу.';
-
   })
-
   .then(function() {
-
     b.disabled = false;
-
   });
-
 };
 
-// SCROLL ANIMATIONS
-
 (function() {
-
   var pages = document.querySelectorAll('main>*');
-
   pages.forEach(function(p) {
-
     Array.prototype.forEach.call(p.children, function(e, i) {
-
       e.classList.add('flow');
-
       e.style.setProperty('--w', (i * .3) + 's');
-
     });
-
   });
-
   var io = new IntersectionObserver(function(list) {
-
     list.forEach(function(x) {
-
       x.target.classList.toggle('on', x.isIntersecting);
-
     });
-
   }, {threshold: .35});
-
-  pages.forEach(function(p) {
-
-    io.observe(p);
-
-  });
-
+  pages.forEach(function(p) { io.observe(p); });
 })();
-
 </script>
-
 <canvas id="bg"></canvas>
-
 <script>
-
 (function() {
-
   var c = document.getElementById('bg');
-
   var x = c.getContext('2d');
-
   var W, H, particles = [];
-
   var icons = ['🎈','⭐','🧸','☁️','🚗','✈️','🫧'];
-
-  function size() {
-
-    W = c.width = innerWidth;
-
-    H = c.height = innerHeight;
-
-  }
-
+  function size() { W = c.width = innerWidth; H = c.height = innerHeight; }
   addEventListener('resize', size);
-
   size();
-
   for (var i = 0; i < 28; i++) {
-
     particles.push({
-
-      x: Math.random() * W,
-
-      y: Math.random() * H,
-
-      v: Math.random() * .7 + .3,
-
-      s: Math.random() * 18 + 14,
-
-      p: Math.random() * 6,
-
-      t: icons[i % 7]
-
+      x: Math.random() * W, y: Math.random() * H,
+      v: Math.random() * .7 + .3, s: Math.random() * 18 + 14,
+      p: Math.random() * 6, t: icons[i % 7]
     });
-
   }
-
   (function draw() {
-
     x.clearRect(0, 0, W, H);
-
     particles.forEach(function(o) {
-
-      o.y -= o.v;
-
-      o.p += .02;
-
-      if (o.y < -40) {
-
-        o.y = H + 40;
-
-        o.x = Math.random() * W;
-
-      }
-
-      x.globalAlpha = .7;
-
-      x.font = o.s + 'px serif';
-
+      o.y -= o.v; o.p += .02;
+      if (o.y < -40) { o.y = H + 40; o.x = Math.random() * W; }
+      x.globalAlpha = .7; x.font = o.s + 'px serif';
       x.fillText(o.t, o.x + Math.sin(o.p) * 20, o.y);
-
     });
-
     requestAnimationFrame(draw);
-
   })();
-
 })();
-
 </script>
-
 </body>
-
 </html>
